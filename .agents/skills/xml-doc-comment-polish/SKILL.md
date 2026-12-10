@@ -1,6 +1,6 @@
 ---
 name: xml-doc-comment-polish
-description: Polishes C# XML documentation comments to follow standard formatting rules: multi-line summary tags, no Markdown bold markers, member-specific descriptions (not design-doc copy-paste), and complete param/returns/remarks sections. Use when editing C# source files with XML doc comments that need standardization.
+description: "Polishes C# XML documentation comments to follow standard formatting rules: multi-line summary tags, no Markdown bold markers, member-specific descriptions (not design-doc copy-paste), and complete param/returns/remarks sections. Use when editing C# source files with XML doc comments that need standardization."
 ---
 
 # C# XML 文档注释润色 (XML Doc Comment Polish)
