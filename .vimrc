@@ -108,6 +108,7 @@ Plugin 'vlime/vlime', {'rtp': 'vim/'}
 " async completion
 if has('nvim')
     Plugin 'ludovicchabant/vim-gutentags'
+    Plugin 'julian/lean.nvim'
     Plugin 'milanglacier/minuet-ai.nvim'
     Plugin 'frankroeder/parrot.nvim'
     Plugin 'piersolenski/wtf.nvim'

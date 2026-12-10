@@ -1,3 +1,10 @@
+-- Lean (neovim only): set before sourcing .vimrc so lean.nvim's plugin files
+-- read it at initialization time. See :h lean.txt and lean.nvim's wiki.
+vim.g.lean_config = {
+  mappings = true,
+  abbreviations = { enable = true, leader = '\\' },
+}
+
 local vimrc = vim.fn.stdpath('config') .. '/vimrc'
 vim.cmd.source(vimrc)
 
