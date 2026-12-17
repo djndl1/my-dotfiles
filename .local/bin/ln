@@ -1,0 +1,38 @@
+#!/data/data/com.termux/files/usr/bin/bash
+#
+# ~/.local/bin/ln — Force symlinks on Termux
+#
+# Termux's underlying filesystem (Android app data) does not support
+# hardlinks.  Many build systems call ln(1) without -s expecting hardlinks,
+# which then fail.  This wrapper transparently adds -s so those calls create
+# symlinks instead.
+#
+# Place this at ~/.local/bin/ln and make sure ~/.local/bin is early in your
+# PATH (e.g. export PATH="$HOME/.local/bin:$PATH").
+#
+# Pass through --help / --version unchanged.
+# If -s / --symbolic is already present, call real ln as-is.
+# Otherwise prepend -s.
+
+REAL_LN="/data/data/com.termux/files/usr/bin/ln"
+
+# Informational flags: pass through unchanged
+for arg in "$@"; do
+    case "$arg" in
+        --help|--version)
+            exec "$REAL_LN" "$@"
+            ;;
+    esac
+done
+
+# If -s or --symbolic already present, use args verbatim
+for arg in "$@"; do
+    case "$arg" in
+        -s|--symbolic)
+            exec "$REAL_LN" "$@"
+            ;;
+    esac
+done
+
+# Otherwise force symlink
+exec "$REAL_LN" -s "$@"

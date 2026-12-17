@@ -26,6 +26,14 @@ JOBS="${MAKEJOBS:-1}"   # Termux make job-server can hit "duping jobs pipe" erro
 
 cd "$SOURCE_DIR"
 
+# Ensure ~/.local/bin is early in PATH so our symlink-forcing ln wrapper
+# (if installed at ~/.local/bin/ln) is used instead of the real ln during
+# the build. Termux cannot create hardlinks, so builds that call ln without
+# -s would otherwise fail.
+if [ -d "$HOME/.local/bin" ]; then
+  export PATH="$HOME/.local/bin:$PATH"
+fi
+
 echo "==> FreeTDS Termux build script"
 echo "    SOURCE_DIR : $SOURCE_DIR"
 echo "    PREFIX     : $PREFIX"
